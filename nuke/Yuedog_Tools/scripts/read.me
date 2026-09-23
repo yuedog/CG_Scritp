@@ -1,0 +1,64 @@
+=== 1. batch_crypto.py ===
+- 脚本名称：UE5 Cryptomatte 批量导出 (Batch Cryptomatte & Write)
+- 适用环境：Nuke 15 / 16 / 17
+- 运行位置：节点图 (Node Graph) / 脚本编辑器 (Script Editor)
+- 功能简介：针对选中的 Read 节点自动创建 Cryptomatte 节点并配置为 ActorHitProxyMask 彩色预览，下游直接连接 Write 节点输出 ID 序列
+- 使用说明：
+  * 在节点图选中一个或多个 UE5 渲染输出的 Read 节点。
+  * 执行脚本，自动在节点右侧生成 Cryptomatte（指定 ActorHitProxyMask 层、开启 Colors 预览）及 Write 节点（*_id.####.png，RGB 通道）。
+  * 全流程受 Undo 保护，可随时通过 Ctrl+Z 撤销。
+
+
+=== 2. batch_write_png.py ===
+- 脚本名称：批量创建 16-bit sRGB PNG 输出 (Batch Write PNG)
+- 适用环境：Nuke 15 / 16 / 17
+- 运行位置：节点图 (Node Graph) / 脚本编辑器 (Script Editor)
+- 功能简介：批量为选中的 Read 节点创建 16-bit PNG Write 输出节点，自动去除文件名中的帧编号后缀，并自适应匹配工程中的 sRGB / ACES 颜色空间
+- 使用说明：
+  * 在节点图中选中目标 Read 节点。
+  * 执行脚本，自动在 Read 节点下方创建连接好的 Write 节点（*.####.png）。
+  * 自动将位深设置为 16 bit，并从 candidate_spaces 中自动匹配适合当前配置的 sRGB 色彩空间。
+
+
+=== 3. blender_exr_light_rebuild_nuke.py ===
+- 脚本名称：Blender 多层 EXR 光照物理重组 (Blender Lighting Rebuild)
+- 适用环境：Nuke 14 / 15 / 16 / 17
+- 运行位置：脚本编辑器 (Script Editor) / 自定义菜单
+- 功能简介：严格根据物理公式 (Direct + Indirect) × Color 自动提取并重组 Blender Cycles 各光照 Pass，生成 Beauty 重建树并输出 Difference 校验节点
+- 使用说明：
+  * 选中包含完整 Cycles 光照 Passes 的多层 EXR Read 节点。
+  * 运行脚本，自动拆分 Diffuse、Glossy、Transmission、Volume、Emission、Environment 支路。
+  * 每一路灯光均连接 Grade 节点（可通过调整 multiply 实时微调灯光强度），末端自动合并并与原始 Combined 比较生成 Difference 校验。
+
+
+=== 4. crypt_export.py ===
+- 脚本名称：Cryptomatte 材质与物体双通道导出 (Cryptomatte Export)
+- 适用环境：Nuke 15 / 16 / 17
+- 运行位置：脚本编辑器 (Script Editor) / 外部模块调用
+- 功能简介：自动向上回溯查找源 Read 节点，并列提取 crypto_material 与 crypto_object 两组通道并输出为 8-bit RGBA PNG
+- 使用说明：
+  * 选中当前合成树中的任一节点（脚本会自动向上寻根定位最顶层的 Read 节点）。
+  * 运行脚本（调用 main()），在节点右侧并列创建材质与物体两个 Cryptomatte 分支及对应 Write 节点。
+  * 渲染目标自动保存至源素材目录下的“材质.png”和“物体.png”。
+
+
+=== 5. nuke_blender_autoaov.py ===
+- 脚本名称：Blender 灯光组自动解包合并 (Blender Light Groups Auto Combine)
+- 适用环境：Nuke 15 / 16 / 17
+- 运行位置：脚本编辑器 (Script Editor) / 自定义菜单
+- 功能简介：自动识别多层 EXR 中的所有 RGBA_<lightgroup> 灯光组通道，按类型排序、解包、加法合并，并完成 Alpha 保护与 Premult 还原
+- 使用说明：
+  * 选中带有 Blender 灯光组的 MultiLayer EXR Read 节点。
+  * 运行脚本（调用 main()），脚本自动识别所有灯光组名称及其 diffuse/specular/transmission/volume 分量。
+  * 自动构建整齐的 Dot 路由、Shuffle2 提取、两级 Merge(Plus) 加法树，最终连接 Copy(Alpha) 与 Premult 节点。
+
+
+=== 6. nuke_multilayer_exr_splitter.py ===
+- 脚本名称：多层 EXR 通道自动网格展开 (MultiLayer EXR Splitter)
+- 适用环境：Nuke 14 / 15 / 16 / 17
+- 运行位置：脚本编辑器 (Script Editor) / 自定义菜单
+- 功能简介：自动检测并过滤基础通道（rgb/rgba/alpha），将多层 EXR 中的所有 Layer 按 5 列网格阵列批量拆分为带缩略图的 Shuffle2 节点
+- 使用说明：
+  * 选中任意多层 EXR Read 节点。
+  * 运行脚本，所有辅助 Layer（如 Normal、Depth、Position、Cryptomatte 等）会自动按 5 列等距网格排列在源节点下方。
+  * 每个 Shuffle 节点自动开启 Postage Stamp 预览，且脚本执行完毕后自动全选新生成的 Shuffle 节点。
