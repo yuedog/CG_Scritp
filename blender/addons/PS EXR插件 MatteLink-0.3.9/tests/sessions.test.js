@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');
+const {Registry}=require('../plugin/sessions.js');
+const r=new Registry();const a=r.session({id:'1',path:'a.psd',name:'a'});a.source={path:'a.exr',token:'tokenA'};r.remember(a);const b=r.session({id:'2',path:'b.psd',name:'b'});assert.equal(b.source,undefined);b.source={path:'b.exr',token:'tokenB'};r.remember(b);assert.equal(r.session({id:'1',path:'a.psd',name:'a'}).source.path,'a.exr');r.session({id:'1',path:'new.psd',name:'new'});r.remember(a);assert.equal(new Registry(r.saved).session({id:'3',path:'new.psd',name:'new'}).source.token,'tokenA');assert.equal(r.session({id:'4',path:null,name:'Untitled'}).source,undefined);console.log('PASS PSD identity, independent associations, Save As and persisted restoration');

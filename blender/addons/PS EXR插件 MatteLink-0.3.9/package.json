@@ -1,0 +1,16 @@
+{
+  "name": "mattelink-native",
+  "version": "0.3.9",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node tests/test-native.cjs && node tests/test-codecs.cjs && node tests/photoshop.test.js && node tests/sessions.test.js && node tests/lasso.test.cjs && node tests/preview-region.test.cjs"
+  },
+  "dependencies": {
+    "@bb-studio/exr": "0.1.2",
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

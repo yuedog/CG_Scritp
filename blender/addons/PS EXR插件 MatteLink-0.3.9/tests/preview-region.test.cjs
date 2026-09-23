@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict'),zlib=require('zlib');
+const context={TextDecoder,TextEncoder,setTimeout,Uint8Array,Uint16Array,Uint32Array,Int32Array,Float32Array,ArrayBuffer,DataView,console};vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../plugin/engine.js'),'utf8'),context);
+const E=context.MatteEngine,s=Object.create(E.Scene.prototype);s.width=8192;s.height=64;
+const n=s.width*s.height;s.ids=[new Uint32Array(n).fill(123)];s.weights=[new Float32Array(n).fill(1)];const matte=new Float32Array(n);for(let i=0;i<n;i++)matte[i]=i%2?.75:.25;
+s.matte=()=>{throw Error('viewport render must reuse matte, not recompute full frame');};
+const p=s.preview('matte',matte,{left:4001,top:12,right:4201,bottom:32,ratio:1});assert.equal(p.width,200);assert.equal(p.height,20);assert.equal(p.data[0],191);assert.equal(p.data[3],64);
+const down=s.preview('matte',matte,{left:4000,top:12,right:4200,bottom:32,ratio:.5});assert.equal(down.width,100);assert.equal(down.height,10);
+const clipped=s.preview('matte',matte,{left:-20,top:-10,right:8200,bottom:80,ratio:1});assert.equal(clipped.width,8192);assert.equal(clipped.height,64);
+const selected=s.preview('ids',matte,{left:4000,top:12,right:4200,bottom:32,ratio:1});assert(selected.data.every(x=>x===255));
+matte.fill(0);const colored=s.preview('ids',matte,{left:4000,top:12,right:4200,bottom:32,ratio:1});const expected=E.color(123).map(x=>Math.round(x*255));assert.deepEqual(Array.from(colored.data.slice(0,3)),Array.from(expected));
+const png=Buffer.from(E.pngRGB(p.data,p.width,p.height));assert.equal(png[24],8);assert.equal(png[25],2);const chunks=[];for(let o=8;o<png.length;){const len=png.readUInt32BE(o);if(png.toString('ascii',o+4,o+8)==='IDAT')chunks.push(png.subarray(o+8,o+8+len));o+=len+12;}const decoded=zlib.inflateSync(Buffer.concat(chunks));for(let y=0;y<p.height;y++)assert.deepEqual(decoded.subarray(y*(p.width*3+1)+1,(y+1)*(p.width*3+1)),Buffer.from(p.data.subarray(y*p.width*3,(y+1)*p.width*3)));
+console.log('PASS 8K viewport crop, original pixel detail, clipped bounds, downsampling, selection colors, lossless PNG roundtrip');

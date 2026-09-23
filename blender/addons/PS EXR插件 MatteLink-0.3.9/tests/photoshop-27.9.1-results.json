@@ -1,0 +1,97 @@
+[
+  {
+    "kind": "selection",
+    "antialias": false,
+    "success": true,
+    "layers": 1,
+    "quickMask": false,
+    "selection": {
+      "_left": 16,
+      "_top": 16,
+      "_bottom": 48,
+      "_right": 48
+    },
+    "masks": [
+      {
+        "hasUserMask": false
+      }
+    ]
+  },
+  {
+    "kind": "selection",
+    "antialias": true,
+    "success": true,
+    "layers": 1,
+    "quickMask": false,
+    "selection": {
+      "_left": 16,
+      "_top": 16,
+      "_bottom": 48,
+      "_right": 48
+    },
+    "masks": [
+      {
+        "hasUserMask": false
+      }
+    ]
+  },
+  {
+    "kind": "group",
+    "antialias": false,
+    "success": true,
+    "layers": 2,
+    "quickMask": false,
+    "selection": null,
+    "masks": [
+      {
+        "hasUserMask": true
+      },
+      {
+        "hasUserMask": false
+      }
+    ]
+  },
+  {
+    "kind": "group",
+    "antialias": true,
+    "success": true,
+    "layers": 2,
+    "quickMask": false,
+    "selection": null,
+    "masks": [
+      {
+        "hasUserMask": true
+      },
+      {
+        "hasUserMask": false
+      }
+    ]
+  },
+  {
+    "size": "8192x4096",
+    "kind": "selection",
+    "success": true,
+    "values": [
+      64,
+      255
+    ],
+    "selection": {
+      "_left": 2048,
+      "_top": 1024,
+      "_bottom": 2048,
+      "_right": 4096
+    },
+    "layers": 1
+  },
+  {
+    "size": "8192x4096",
+    "kind": "group",
+    "success": true,
+    "values": [
+      64,
+      255
+    ],
+    "selection": null,
+    "layers": 2
+  }
+]
