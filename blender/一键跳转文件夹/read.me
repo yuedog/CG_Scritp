@@ -1,8 +1,18 @@
-- 插件名称：Explorer Path File Browser Sync
+- 插件名称：Explorer & File Manager Path Sync
 - 作者：Codex
-- 适用版本：Blender 3.6.0 及以上
+- 适用版本：Blender 3.6.0 及以上（Windows）
 - 面板位置：文件浏览器头部工具栏
-- 功能简介：将 Blender 的文件浏览器同步至最前方的 Windows 资源管理器文件夹
+- 功能简介：将 Blender 的文件浏览器同步至最前方的文件管理软件当前文件夹。
+- 支持软件：
+  * Windows 资源管理器（含多标签页及 QTTabBar、Clover）
+  * Arke（通过 WM_COPYDATA / `--api` 接口自动获取当前活动标签与分栏路径）
+  * OneCommander（通过 UI 自动化 `CurrentPathGet` 接口获取当前路径）
+  * Files（通过 UI 自动化 `CurrentPathGet` 及地址栏获取路径）
+  * Directory Opus（通过 `dopusrt.exe /info` 获取当前 Lister 源标签路径）
+  * Total Commander（通过 `WM_USER+50` 获取活动面板路径）
+  * XYplorer（通过 `WM_COPYDATA` 获取当前标签路径）
+  * FreeCommander、Double Commander、Q-Dir、Explorer++、Multi Commander、Tablacus Explorer、Altap Salamander、Unreal Commander 等
+  * 支持在插件偏好设置中添加“自定义文件管理器进程名”（逗号分隔）。
 - 使用说明：
-  * 打开文件浏览器时自动跳转到当前资源管理器路径。
-  * 点击文件浏览器顶部的专属快捷按钮可手动一键同步。
+  * 打开文件浏览器时自动跳转到最前面的文件管理器当前路径。
+  * 点击文件浏览器顶部的专属快捷按钮可手动一键同步，并提示来源软件名称。
