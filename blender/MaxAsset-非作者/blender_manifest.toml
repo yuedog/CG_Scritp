@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 id = "max_asset"
 version = "2.0.8"
-name = "MaxAsset-非作者"
+name = "MaxAsset-非作者（max文件直接导入）"
 tagline = "Import MAX scenes, MAT libraries and archives"
 maintainer = "Interior Blender"
 type = "add-on"
