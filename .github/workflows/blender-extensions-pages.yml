@@ -26,13 +26,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Blender runtime dependencies & Blender 4.2 LTS
+      - name: Install Blender runtime dependencies & Blender 5.3
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libgl1 libglu1-mesa libsm6 xz-utils wget
-          wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
-          tar -xf blender-4.2.3-linux-x64.tar.xz
-          sudo ln -sf "$(pwd)/blender-4.2.3-linux-x64/blender" /usr/local/bin/blender
+          wget -q https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
+          tar -xf blender-5.3.1-linux-x64.tar.xz
+          sudo ln -sf "$(pwd)/blender-5.3.1-linux-x64/blender" /usr/local/bin/blender
           blender --version
 
       - name: Build extensions and generate index.json
