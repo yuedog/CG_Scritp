@@ -1,0 +1,8 @@
+rars/__init__.py,sha256=tWuPhkOZKSi-kVLbXp97VyVI4NsoGXa1tCdARYG2MmQ,99
+rars/rars.pyd,sha256=MT7z2uIfuPNUJUjLs9AXcXIlnhkgF4rT70lFd-bCbko,2103808
+rars-0.4.9.dist-info/MAXASSET_PATCH.md,sha256=SkfLEzRiBDeg63s6r1B3KmrXM_YAGpkgG05I6LeD1XI,670
+rars-0.4.9.dist-info/METADATA,sha256=2b2ui8dBJ9VjjQc_SWfsnUrY_vprek_jMCzp9VfZlYk,5151
+rars-0.4.9.dist-info/WHEEL,sha256=_qjkWZs5yrFgc7wGyX42BWq6PiACrY0XI82VSrZ_57E,96
+rars-0.4.9.dist-info/licenses/COPYING,sha256=m-s0ZC_tk5NRCSzi05ShiDiB4ElHoRVwwmcJRNcBh5o,101
+rars-0.4.9.dist-info/sboms/rars-python.cyclonedx.json,sha256=fWohjGeGtFO3YbvMvh_bNxhXsYN3l26TiuhVoygKjI0,50425
+rars-0.4.9.dist-info/RECORD,,

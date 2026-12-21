@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "max_asset"
+version = "2.0.8"
+name = "MaxAsset-非作者"
+tagline = "Import MAX scenes, MAT libraries and archives"
+maintainer = "Interior Blender"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-2.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

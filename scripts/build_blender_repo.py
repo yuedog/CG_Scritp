@@ -40,7 +40,8 @@ FOLDER_ID_MAP = {
 }
 
 SKIP_FILENAMES = {"__pycache__"}
-SKIP_SUFFIXES = {".pyc", ".pyo", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
+SKIP_SUFFIXES = {".pyc", ".pyo"}
+SCREENSHOT_PREFIXES = ("Snipaste_", "屏幕截图", "微信图片_")
 
 
 def parse_version_tuple(ver) -> tuple[int, int, int]:
@@ -140,9 +141,12 @@ def write_manifest(target_dir: Path, folder_name: str, bl_info: dict) -> tuple[s
 def clean_dir_tree(path: Path) -> None:
     for root, dirs, files in os.walk(path, topdown=True):
         dirs[:] = [d for d in dirs if d not in SKIP_FILENAMES]
+        is_top = Path(root) == path
         for f in files:
             fp = Path(root) / f
             if fp.suffix.lower() in SKIP_SUFFIXES:
+                fp.unlink(missing_ok=True)
+            elif is_top and f.startswith(SCREENSHOT_PREFIXES):
                 fp.unlink(missing_ok=True)
 
 
