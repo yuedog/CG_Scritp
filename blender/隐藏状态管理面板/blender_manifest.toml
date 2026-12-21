@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "hide_state_manager"
+version = "1.5.2"
+name = "隐藏状态管理面板"
+tagline = "管理当前视图层的H隐藏物体，支持撤销"
+maintainer = "Codex"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

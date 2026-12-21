@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "toggle_hide_by_h"
+version = "1.0.0"
+name = "H键切换显示隐藏"
+tagline = "H隐藏选中物体，再按H恢复上一次隐藏的物体"
+maintainer = "Yuedog"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "collection_quick_toggle"
+version = "1.5.0"
+name = "集合便捷开关"
+tagline = "快速管理集合在不同视图层中的启用和禁用状态"
+maintainer = "Yuedog"
+type = "add-on"
+blender_version_min = "4.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

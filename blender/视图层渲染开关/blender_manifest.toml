@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "view_layer_render_toggle"
+version = "1.0.1"
+name = "视图层渲染开关"
+tagline = "在合成器 N 面板中快速控制哪些 View Layer 参与渲染"
+maintainer = "OpenAI"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

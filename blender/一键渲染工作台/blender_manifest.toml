@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "one_click_render_studio"
+version = "1.1.0"
+name = "一键渲染工作台"
+tagline = "Render Material ID and Random ID images using Workbench"
+maintainer = "OpenAI Codex"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "phong_angle_select"
+version = "2.0.0"
+name = "Phong 断开选择"
+tagline = "Expand face selection through adjacent faces by angle"
+maintainer = "Codex"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"

@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "compositor_filename_vars"
+version = "2.1.0"
+name = "合成器文件名变量"
+tagline = "统一 File Output 路径、文件名变量、视图层名称和渲染计数"
+maintainer = "OpenAI"
+type = "add-on"
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://github.com/yuedog/CG_Scritp"
