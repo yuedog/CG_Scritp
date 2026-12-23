@@ -1,7 +1,22 @@
 一些CG软件脚本，欢迎下载和修改优化
 
-blender
-直接安装
+## Blender 远程插件库
+
+Blender 4.2 及以上版本可添加此存储库，在 Blender 内安装和更新插件。
+
+**复制下面的地址到 Blender**
+
+```text
+https://yuedog.github.io/CG_Scritp/index.json
+```
+
+1. 打开 **编辑 → 偏好设置 → 获取扩展**。
+2. 展开 **存储库**，点击 **＋**，选择 **添加远程存储库**。
+3. 粘贴上方地址并确认。同步完成后，在 **获取扩展** 中搜索并安装插件。
+
+[浏览插件列表](https://yuedog.github.io/CG_Scritp/) · [查看仓库索引](https://yuedog.github.io/CG_Scritp/index.json) · [下载插件手动安装](./blender/)
+
+---
 
 c4d
 修改了快捷键、界面菜单等
