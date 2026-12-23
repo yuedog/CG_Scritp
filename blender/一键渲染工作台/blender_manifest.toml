@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "one_click_render_studio"
-version = "1.1.0"
+version = "1.2.0"
 name = "一键渲染工作台"
 tagline = "Render Material ID and Random ID images using Workbench"
 maintainer = "OpenAI Codex"

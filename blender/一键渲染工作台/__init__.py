@@ -1,9 +1,9 @@
 bl_info = {
     "name": "一键渲染工作台",
     "author": "OpenAI Codex",
-    "version": (1, 1, 0),
+    "version": (1, 2, 0),
     "blender": (3, 6, 0),
-    "location": "Output Properties / Compositor Sidebar",
+    "location": "属性编辑器 > 输出属性 > 一键渲染工作台 / 合成器侧边栏 > ID 渲染",
     "description": "Render Material ID and Random ID images using Workbench",
     "category": "Render",
 }
@@ -139,11 +139,14 @@ class RENDER_OT_workbench_ids(bpy.types.Operator):
             return {"CANCELLED"}
 
         render = scene.render
+        image = render.image_settings
         shading = scene.display.shading
         saved = {
             "engine": render.engine,
             "filepath": render.filepath,
-            "file_format": render.image_settings.file_format,
+            "media_type": getattr(image, "media_type", None),
+            "save_output": getattr(render, "save_output", None),
+            "file_format": image.file_format,
             "color_mode": render.image_settings.color_mode,
             "color_depth": render.image_settings.color_depth,
             "compression": render.image_settings.compression,
@@ -157,7 +160,12 @@ class RENDER_OT_workbench_ids(bpy.types.Operator):
         try:
             render.engine = "BLENDER_WORKBENCH"
             shading.light = "FLAT"
-            render.image_settings.file_format = "PNG"
+            # Blender filters file_format according to the current media type.
+            if saved["media_type"] not in (None, "IMAGE"):
+                image.media_type = "IMAGE"
+            image.file_format = "PNG"
+            if saved["save_output"] is False:
+                render.save_output = True
             color_mode = scene.workbench_id_png_color
             if color_mode == "AUTO":
                 color_mode = "RGBA" if render.film_transparent else "RGB"
@@ -180,19 +188,18 @@ class RENDER_OT_workbench_ids(bpy.types.Operator):
             self.report({"ERROR"}, f"ID 渲染失败：{exc}")
             return {"CANCELLED"}
         finally:
-            try:
-                render.engine = saved["engine"]
-                render.filepath = saved["filepath"]
-                render.image_settings.file_format = saved["file_format"]
-                render.image_settings.color_mode = saved["color_mode"]
-                render.image_settings.color_depth = saved["color_depth"]
-                render.image_settings.compression = saved["compression"]
-                shading.color_type = saved["color_type"]
-                shading.light = saved["light"]
-                render.use_file_extension = saved["use_file_extension"]
-                render.use_compositing = saved["use_compositing"]
-            except Exception:
-                pass
+            # Restore the media type before its format and dependent settings.
+            for target, keys in (
+                (render, ("engine", "filepath", "save_output", "use_file_extension", "use_compositing")),
+                (image, ("media_type", "file_format", "color_mode", "color_depth", "compression")),
+                (shading, ("color_type", "light")),
+            ):
+                for key in keys:
+                    try:
+                        if saved[key] is not None and getattr(target, key) != saved[key]:
+                            setattr(target, key, saved[key])
+                    except (AttributeError, TypeError, ValueError, RuntimeError) as exc:
+                        self.report({"WARNING"}, f"未能恢复 {key}，{exc}")
 
         self.report({"INFO"}, f"已输出 2 张 ID 图：{output_dir}")
         return {"FINISHED"}
@@ -247,19 +254,33 @@ class NODE_PT_workbench_ids(bpy.types.Panel):
         layout.label(text="平面光照 · 当前分辨率")
 
 
-def _draw_output_properties(self, context):
-    layout = self.layout
-    box = layout.box()
-    box.label(text="一键渲染工作台")
-    _draw_id_settings(box, context.scene)
-    box.operator(RENDER_OT_workbench_ids.bl_idname, icon="RENDER_STILL")
-    box.operator(RENDER_OT_workbench_open_output.bl_idname, icon="FILE_FOLDER")
+class RENDER_PT_workbench_ids(bpy.types.Panel):
+    bl_label = "一键渲染工作台"
+    bl_space_type = "PROPERTIES"
+    bl_region_type = "WINDOW"
+    bl_context = "output"
+
+    def draw(self, context):
+        layout = self.layout
+        scene = context.scene
+        col = layout.column()
+        col.use_property_split = True
+        col.use_property_decorate = False
+        col.row(align=True).prop(scene, "workbench_id_save_mode", expand=True)
+        col.prop(scene, "workbench_id_png_color", text="PNG 颜色模式")
+        col.row(align=True).prop(scene, "workbench_id_png_depth", expand=True)
+        col.prop(scene, "workbench_id_png_compression", slider=True)
+        col.prop(scene, "workbench_id_png_dpi")
+        layout.separator()
+        layout.operator(RENDER_OT_workbench_ids.bl_idname, icon="RENDER_STILL")
+        layout.operator(RENDER_OT_workbench_open_output.bl_idname, icon="FILE_FOLDER")
 
 
 CLASSES = (
     RENDER_OT_workbench_ids,
     RENDER_OT_workbench_open_output,
     NODE_PT_workbench_ids,
+    RENDER_PT_workbench_ids,
 )
 
 
@@ -292,11 +313,9 @@ def register():
     )
     for cls in CLASSES:
         bpy.utils.register_class(cls)
-    bpy.types.RENDER_PT_output.prepend(_draw_output_properties)
 
 
 def unregister():
-    bpy.types.RENDER_PT_output.remove(_draw_output_properties)
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)
     for name in ("workbench_id_save_mode", "workbench_id_png_color",
